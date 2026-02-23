@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mani MacroBot – Geo & Markets Digest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="noise-overlay"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo-mark">M</div>
+        <div>
+          <h1>MacroBot</h1>
+          <p class="subtitle">Geopolitics & Markets Digest</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="live-indicator">
+          <span class="pulse-dot"></span>
+          <span>Live Analysis</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- CONFIG PANEL -->
+    <section class="card card--config">
+      <div class="card-header">
+        <span class="card-icon">⚙</span>
+        <h2>Configuration</h2>
+      </div>
+      <form id="config-form">
+        <div class="form-grid">
+
+          <div class="form-group span-full">
+            <label for="news-api-key">NewsAPI Key</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">🔑</span>
+              <input type="password" id="news-api-key" placeholder="Enter your NewsAPI key" required />
+            </div>
+            <small>Get your free key at <a href="https://newsapi.org" target="_blank">newsapi.org</a></small>
+          </div>
+
+          <div class="form-group">
+            <label for="days">Lookback Window</label>
+            <div class="select-wrapper">
+              <select id="days">
+                <option value="1">Last 1 day</option>
+                <option value="3" selected>Last 3 days</option>
+                <option value="7">Last 7 days</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="max-articles">Max Articles per Topic</label>
+            <div class="input-wrapper">
+              <input type="number" id="max-articles" min="5" max="50" value="15" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="llm-model">LLM Model (Ollama)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">◈</span>
+              <input type="text" id="llm-model" placeholder="e.g. llama3, llama3:8b" value="llama3" />
+            </div>
+            <small>Run <code>ollama pull &lt;model&gt;</code> first</small>
+          </div>
+
+          <div class="form-group span-full">
+            <label>Focus Topics</label>
+            <div class="checkbox-group">
+              <label class="checkbox-pill"><input type="checkbox" value="india" checked /><span>🇮🇳 India</span></label>
+              <label class="checkbox-pill"><input type="checkbox" value="canada" checked /><span>🇨🇦 Canada / US</span></label>
+              <label class="checkbox-pill"><input type="checkbox" value="em" checked /><span>🌏 Emerging Markets</span></label>
+              <label class="checkbox-pill"><input type="checkbox" value="rates" checked /><span>📈 Rates & Inflation</span></label>
+              <label class="checkbox-pill"><input type="checkbox" value="energy" checked /><span>⛽ Energy / Oil</span></label>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="form-footer">
+          <button id="run-btn" type="submit" class="primary-btn">
+            <span class="btn-icon">⟳</span>
+            <span>Fetch News & Generate Summary</span>
+          </button>
+          <p id="status" class="status-text"></p>
+        </div>
+      </form>
+    </section>
+
+    <div class="two-col">
+
+      <!-- SUMMARY OUTPUT -->
+      <section class="card card--summary">
+        <div class="card-header">
+          <span class="card-icon">◎</span>
+          <h2>Daily Macro Summary</h2>
+        </div>
+        <div id="summary-output" class="summary-output placeholder">
+          Click "Fetch News & Generate Summary" to create today's digest.
+        </div>
+      </section>
+
+      <!-- RAW ARTICLES -->
+      <section class="card card--articles">
+        <div class="card-header">
+          <span class="card-icon">▤</span>
+          <h2>Tagged Articles</h2>
+        </div>
+        <div id="articles-output" class="articles-output">
+          <p class="placeholder">Articles will appear here after running.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <span>MacroBot · Local intelligence for India, Canada & Emerging Markets · Powered by NewsAPI + Ollama</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
